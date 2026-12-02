@@ -327,8 +327,9 @@ body.hov .record:hover .enter span{transform:translateX(5px)}
 
 /* ===== 联系 ===== */
 #contact p.lead2{color:var(--muted);font-size:15.5px;max-width:560px;line-height:1.7}
+.contact-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .copy-mail{
-  margin-top:28px;display:inline-flex;align-items:center;gap:10px;
+  display:inline-flex;align-items:center;gap:10px;
   font-family:var(--mono);font-size:13.5px;
   background:transparent;border:1px solid var(--line);border-radius:8px;
   padding:12px 20px;color:var(--text);cursor:pointer;
@@ -336,6 +337,10 @@ body.hov .record:hover .enter span{transform:translateX(5px)}
              background .35s var(--ease-out);
 }
 body.hov .copy-mail:hover{border-color:rgba(255,255,255,.3);color:var(--text)}
+.gh-link{text-decoration:none}
+.gh-link svg{width:14px;height:14px;fill:currentColor;opacity:.8}
+.gh-link .arrow{font-size:12px;opacity:.45;transition:transform .3s var(--ease-out),opacity .3s var(--ease-out)}
+body.hov .gh-link:hover .arrow{transform:translate(2px,-2px);opacity:.9}
 .copy-mail.done{border-color:rgba(255,255,255,.34);color:var(--text);background:rgba(255,255,255,.06)}
 
 footer{border-top:1px solid var(--line-soft);padding:40px 0 38px;margin-top:30px}
@@ -559,11 +564,16 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 38px;margin-top:30px
       <div class="section-head">
         <span class="num">03</span><h2>联系</h2><div class="rule"></div>
       </div>
-      <p class="lead2 reveal">聊架构、要 flag，或者单纯想挑点毛病，发邮件就行。</p>
-      <div class="reveal">
+      <p class="lead2 reveal">聊架构、要 flag，或者单纯想挑点毛病，发邮件或者来 GitHub 找我都行。</p>
+      <div class="contact-row reveal">
         <button class="copy-mail" id="copyMail" type="button" data-mail="lntanoste@gmail.com">
           <span id="mailText">lntanoste@gmail.com</span>
         </button>
+        <a class="copy-mail gh-link" href="https://github.com/fecant" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+          github.com/fecant
+          <span class="arrow">↗</span>
+        </a>
       </div>
     </div>
   </section>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 — LNTANO</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090909">
+<script>try{if(localStorage.getItem("lntano-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<style>
+:root{
+  --bg:#090909;--bg-deep:#0c0e11;
+  --text:#eceef1;--muted:#8b9199;--dim:#5d636c;
+  --line:#1a1d22;--line-soft:#14171c;
+  --accent:#8d8983;--accent-dim:#3a3a3a;
+  --code:#14171c;--code-line:#24282f;--note:#2f353d;--grid-dot:rgba(255,255,255,.03);--hover-line:rgba(255,255,255,.28);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+html[data-theme="light"]{
+  --bg:#fbf9f5;--bg-deep:#f2eee5;
+  --text:#1b1a19;--muted:#5a554c;--dim:#8b8578;
+  --line:#ded7c8;--line-soft:#ece6da;
+  --accent:#d37857;--accent-dim:#d9ab92;
+  --code:#e8e2d6;--code-line:#cdc5b5;--note:#a49c8e;--grid-dot:rgba(27,26,25,.05);--hover-line:rgba(27,26,25,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:32px;-webkit-font-smoothing:antialiased;
+}
+.grid{
+  position:fixed;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px,var(--grid-dot) 1px,transparent 0);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 50% at 50% 50%,#000 20%,transparent 100%);
+  mask-image:radial-gradient(ellipse 70% 50% at 50% 50%,#000 20%,transparent 100%);
+}
+.box{position:relative;max-width:480px;width:100%}
+.code{
+  font-family:var(--mono);font-size:clamp(64px,15vw,104px);font-weight:500;
+  letter-spacing:-.05em;line-height:1;color:var(--code);
+  -webkit-text-stroke:1px var(--code-line);
+}
+.label{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;
+  color:var(--accent);margin-top:20px;
+}
+h1{font-size:clamp(20px,3.4vw,26px);font-weight:600;letter-spacing:-.022em;margin-top:14px}
+p{margin-top:14px;color:var(--muted);font-size:14.5px;max-width:42ch}
+.divider{height:1px;background:var(--line-soft);margin:30px 0 26px}
+a.back{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13.5px;border:1px solid var(--line);border-radius:8px;
+  padding:11px 20px;color:var(--text);text-decoration:none;
+  transition:border-color .35s var(--ease-out),background .35s var(--ease-out);
+}
+a.back:hover{border-color:var(--hover-line);background:var(--bg-deep)}
+a.back span{transition:transform .25s var(--ease-out)}
+a.back:hover span{transform:translateX(-3px)}
+.note{margin-top:22px;font-family:var(--mono);font-size:11px;color:var(--note);letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="box">
+  <div class="code">404</div>
+  <div class="label">FILE NOT FOUND</div>
+  <h1>这份档案不存在</h1>
+  <p>可能是链接写错了，可能是它还没被归档，也可能是我某次重构时手抖删了。</p>
+  <div class="divider"></div>
+  <a class="back" href="/"><span>←</span> 回档案索引</a>
+  <div class="note">// no redirect, no guess — 你自己走回去</div>
+</div>
+</body>
+</html>

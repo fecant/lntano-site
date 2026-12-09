@@ -347,9 +347,11 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 38px;margin-top:30px
 .foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
       font-size:12.5px;color:var(--dim)}
 .foot-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.foot-links a{color:var(--muted);transition:color .3s var(--ease-out)}
+body.hov .foot-links a:hover{color:var(--text)}
 .foot a{color:var(--dim);transition:color var(--d1) var(--ease-out)}
 .foot a:hover{color:var(--muted)}
-.build{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#2f353d}
+.build{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim)}
 
 /* ===== 门禁 ===== */
 .gate-veil{
@@ -582,7 +584,7 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 38px;margin-top:30px
 <footer>
   <div class="wrap foot">
     <div>© 2026 LNTANO</div>
-    <div class="build">build: hand-crafted · 0 deps · 6.5kb gzipped</div>
+    <div class="build">build: hand-crafted · 0 deps · 11kb gzipped</div>
     <div class="foot-links">
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">湘ICP备2026060251号</a>
     </div>

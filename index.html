@@ -476,7 +476,7 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 38px;margin-top:30px
       <article class="record reveal" data-tags="Node.js|CTF|IDOR|SSRF|Docker">
         <span class="no">ZGY-001</span>
         <div class="record-main">
-          <a href="#" class="record-link" data-lab-port="8080">
+          <a href="#" class="record-link" data-lab-port="8080" data-lab-sub="lab">
             <div class="record-head">
               <div>
                 <h3>残業 · 五阶段 Web 密室</h3>
@@ -485,11 +485,11 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 38px;margin-top:30px
               <span class="gate" data-tip="门是锁着的。要暗号，找我要。"><i></i>门禁中</span>
             </div>
             <p>
-              一个单容器的多阶段 Web 靶场。打卡、工资单、头像上传、链接预览、日志检索——
+              一个单容器的多阶段 Web 靶场。公司目录、工资单、头像上传、链接预览、日志检索——
               五个看起来很平常的公司内网功能，串成一条解谜链。零第三方依赖，纯 Node 内置模块。
             </p>
             <ol class="stages">
-              <li><b>01</b>打卡</li>
+              <li><b>01</b>公司目录</li>
               <li><b>02</b>工资单</li>
               <li><b>03</b>头像上传</li>
               <li><b>04</b>链接预览</li>
@@ -511,7 +511,7 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 38px;margin-top:30px
       <article class="record reveal" data-tags="Node.js|SQLite|SQL 注入|CTF">
         <span class="no">SQL-004</span>
         <div class="record-main">
-          <a href="#" class="record-link" data-lab-port="8081">
+          <a href="#" class="record-link" data-lab-port="8081" data-lab-sub="sqli">
             <div class="record-head">
               <div>
                 <h3>神隐の最終兵器 · SQL 城堡</h3>
@@ -584,8 +584,7 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 38px;margin-top:30px
     <div>© 2026 LNTANO</div>
     <div class="build">build: hand-crafted · 0 deps · 6.5kb gzipped</div>
     <div class="foot-links">
-      <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">京ICP备00000000号-1</a>
-      <a href="https://beian.mps.gov.cn" target="_blank" rel="noopener">公安备案待办</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">湘ICP备2026060251号</a>
     </div>
   </div>
 </footer>
@@ -686,7 +685,11 @@ footer{border-top:1px solid var(--line-soft);padding:40px 0 38px;margin-top:30px
   if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) document.body.classList.add('hov');
 
   document.querySelectorAll('.record-link').forEach(function (a) {
-    var url = location.protocol + '//' + location.hostname + ':' + a.dataset.labPort;
+    var host = location.hostname;
+    var onDomain = /(^|\.)lntano\.icu$/i.test(host);
+    var url = onDomain
+      ? location.protocol + '//' + a.dataset.labSub + '.lntano.icu'
+      : location.protocol + '//' + host + ':' + a.dataset.labPort;
     a.href = url;
     a.addEventListener('click', function (e) { e.preventDefault(); openGate(url); });
   });

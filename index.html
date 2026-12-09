@@ -551,6 +551,33 @@ body.hov .foot-links a:hover{color:var(--text)}
           <div class="record-meta">stack: node18+sql.js · state: open · surface: in-memory</div>
         </div>
       </article>
+
+      <article class="record reveal" data-tags="动态漫画|静态页|零依赖">
+        <span class="no">UNI-002</span>
+        <div class="record-main">
+          <a href="/uni/" class="record-link">
+            <div class="record-head">
+              <div>
+                <h3>私の大学物語</h3>
+                <div class="sub">daigaku-monogatari / dynamic comic</div>
+              </div>
+              <span class="gate" data-tip="点开就开演。空格或上下滑推动台词。"><i></i>8 页</span>
+            </div>
+            <p>
+              一页 2–5 个不规则分格，格子逐个填进来，台词在同一格里一句一句推进，翻页带镜头推拉。
+              纯 HTML + CSS + 原生 JS 的单文件成品，零依赖零构建，拷到任何浏览器都能跑。
+            </p>
+            <div class="tags">
+              <span class="tag" data-tag="动态漫画">动态漫画</span>
+              <span class="tag" data-tag="静态页">静态页</span>
+              <span class="tag" data-tag="零依赖">零依赖</span>
+              <span class="tag" data-tag="CSS 动画">CSS 动画</span>
+            </div>
+            <div class="enter">开始阅读 <span>→</span></div>
+          </a>
+          <div class="record-meta">format: single file · pages: 8 · deps: 0</div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -695,7 +722,7 @@ body.hov .foot-links a:hover{color:var(--text)}
 
   if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) document.body.classList.add('hov');
 
-  document.querySelectorAll('.record-link').forEach(function (a) {
+  document.querySelectorAll('.record-link[data-lab-port]').forEach(function (a) {
     var host = location.hostname;
     var onDomain = /(^|\.)lntano\.icu$/i.test(host);
     var url = onDomain
